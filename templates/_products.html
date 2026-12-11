@@ -1,0 +1,10 @@
+<div class="product-grid">
+{% for product in products %}
+<article class="product-card">
+ <a class="product-photo" href="{{ url_for('product', slug=product.slug) }}"><img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}" loading="lazy" width="700" height="800">{% if product.badge %}<span class="product-badge">{{ product.badge }}</span>{% endif %}<span class="photo-arrow" aria-hidden="true">↖</span></a>
+ <div class="product-meta"><span>{{ product.english }}</span><span>{{ product.pack }}</span></div>
+ <h3><a href="{{ url_for('product', slug=product.slug) }}">{{ product.name }}</a></h3>
+ <div class="product-bottom"><span><strong>{{ product.price|money }}</strong> <small>تومان</small></span><button class="add-button" data-add="{{ product.id }}" aria-label="افزودن {{ product.name }} به سبد خرید">+</button></div>
+</article>
+{% endfor %}
+</div>
